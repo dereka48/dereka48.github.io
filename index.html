@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Helping People, One Step at a Time</title>
+  <meta name="description" content="Find trusted resources for jobs, education, health, food assistance, housing, volunteering, and community support." />
+  <style>
+    :root{--brand:#0b6efd;--accent:#2e8b57;--bg:#f4f9ff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:#222;line-height:1.5}
+    header{background:linear-gradient(135deg,var(--brand),#42c2ff);color:#fff;padding:20px 16px;display:flex;align-items:center;justify-content:space-between}
+    header h1{font-size:20px}
+    nav a{color:rgba(255,255,255,.95);text-decoration:none;margin-left:16px;font-weight:600}
+    .hero{padding:64px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--brand),#2bb0ff)}
+    .hero h2{font-size:32px;margin-bottom:12px}
+    .hero p{max-width:760px;margin:0 auto;font-size:16px;color:rgba(255,255,255,.95)}
+    .btn{display:inline-block;margin-top:18px;padding:12px 22px;background:#fff;color:var(--brand);border-radius:10px;text-decoration:none;font-weight:700}
+    main{max-width:1100px;margin:32px auto;padding:0 16px}
+    .search-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+    #search{flex:1;min-width:220px;padding:12px 14px;border-radius:10px;border:1px solid #ddd}
+    #findBtn{padding:12px 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,.06)}
+    .card h3{color:var(--brand);margin-bottom:8px}
+    .resources{margin-top:28px}
+    .resource{background:#fff;padding:14px;border-radius:10px;margin-bottom:12px;border:1px solid #eef}
+    .resource h4{margin-bottom:6px}
+    footer{background:var(--brand);color:#fff;text-align:center;padding:20px;margin-top:40px}
+    @media (min-width:900px){header h1{font-size:22px}.hero h2{font-size:44px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Helping People</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#resources">Resources</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Helping People, One Step at a Time</h2>
+    <p>Find trusted resources for jobs, education, health, food assistance, housing, volunteering, and community support—all in one place.</p>
+    <a class="btn" id="focusSearch">Find Help</a>
+  </section>
+
+  <main>
+    <section aria-label="Quick actions">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search for help by keyword, category, or location" aria-label="Search resources">
+        <button id="findBtn">Search</button>
+      </div>
+
+      <div class="cards" aria-hidden="false">
+        <div class="card"><h3>🍎 Food Assistance</h3><p>Locate food banks, meal programs, and grocery assistance near you.</p></div>
+        <div class="card"><h3>💼 Jobs</h3><p>Browse job listings, resume tips, and career resources.</p></div>
+        <div class="card"><h3>🏠 Housing</h3><p>Learn about housing support and emergency shelter resources.</p></div>
+        <div class="card"><h3>📚 Education</h3><p>Access free online courses and learning opportunities.</p></div>
+        <div class="card"><h3>🩺 Health</h3><p>Discover wellness information and healthcare resources.</p></div>
+        <div class="card"><h3>🤝 Volunteer</h3><p>Find ways to give back and support your community.</p></div>
+      </div>
+    </section>
+
+    <section class="resources" id="resources" aria-label="Resources">
+      <h2>Resources</h2>
+      <p style="color:#555;margin-top:8px">Results will appear below. Try searching "food", "jobs", or "mental".</p>
+      <div id="resourcesList" style="margin-top:14px"></div>
+    </section>
+
+    <section id="volunteer" style="margin-top:30px;text-align:center">
+      <h2>Join Us</h2>
+      <p>Whether you volunteer, donate, or simply share our mission, every step makes a difference.</p>
+    </section>
+
+    <section id="contact" style="margin-top:30px;text-align:center">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:hello@helping-people.example">hello@helping-people.example</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Helping People • Building stronger communities together.</p>
+  </footer>
+
+  <script>
+    // Sample resources data (replace with real data or API later)
+    const resources = [
+      {name: 'Downtown Food Bank', category: 'Food', description: 'Free groceries and hot meals, Mon-Fri.', link: '#', tags:['food','meals']},
+      {name: 'Career Launch', category: 'Jobs', description: 'Job listings, resume help, interview prep.', link: '#', tags:['jobs','resume','career']},
+      {name: 'Shelter & Hope', category: 'Housing', description: 'Emergency shelter and housing support.', link: '#', tags:['housing','shelter']},
+      {name: 'OpenLearn', category: 'Education', description: 'Free online classes and certificates.', link: '#', tags:['education','courses']},
+      {name: 'Community Clinic', category: 'Health', description: 'Low-cost primary care and mental health services.', link: '#', tags:['health','clinic','mental']},
+      {name: 'Volunteer Match', category: 'Volunteer', description: 'Find local volunteer opportunities.', link: '#', tags:['volunteer','community']}
+    ];
+
+    const resourcesList = document.getElementById('resourcesList');
+    const input = document.getElementById('search');
+    const findBtn = document.getElementById('findBtn');
+    const focusSearch = document.getElementById('focusSearch');
+
+    function render(list){
+      resourcesList.innerHTML = '';
+      if(!list.length){
+        resourcesList.innerHTML = '<p style="color:#666">No results. Try different keywords.</p>';
+        return;
+      }
+      list.forEach(r => {
+        const el = document.createElement('div');
+        el.className = 'resource';
+        el.innerHTML = `<h4>${r.name} <small style="color:#666;font-weight:600">— ${r.category}</small></h4>
+                        <p style="margin:6px 0;color:#444">${r.description}</p>
+                        <p style="margin-top:8px"><a href="${r.link}">Learn more</a></p>`;
+        resourcesList.appendChild(el);
+      });
+    }
+
+    function searchResources(q){
+      const term = (q||'').trim().toLowerCase();
+      if(!term) return resources.slice();
+      return resources.filter(r => {
+        return r.name.toLowerCase().includes(term)
+          || r.category.toLowerCase().includes(term)
+          || r.description.toLowerCase().includes(term)
+          || (r.tags && r.tags.join(' ').includes(term));
+      });
+    }
+
+    findBtn.addEventListener('click', ()=>{
+      render(searchResources(input.value));
+      document.getElementById('resources').scrollIntoView({behavior:'smooth'});
+    });
+
+    input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ findBtn.click(); } });
+    focusSearch.addEventListener('click', ()=>{ input.focus(); window.scrollTo({top:input.getBoundingClientRect().top + window.scrollY - 40, behavior:'smooth'}); });
+
+    // initial render
+    render(resources);
+  </script>
+</body>
+</html>
